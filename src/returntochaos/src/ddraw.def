@@ -1,0 +1,6 @@
+LIBRARY ddraw
+EXPORTS
+    DirectDrawCreate = my_DirectDrawCreate
+    DirectDrawEnumerateA = my_DirectDrawEnumerateA
+    DirectDrawCreateEx = my_DirectDrawCreateEx
+    DirectDrawEnumerateW = my_DirectDrawEnumerateW
