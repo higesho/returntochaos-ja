@@ -9,7 +9,13 @@
 - マイト・アンド・マジック シリーズの日本語化: https://higesho.github.io/mm-ja/
 - D&D シリーズの日本語化: https://higesho.github.io/dnd-ja/
 
-## 入れ方
+## ゲーム本体の入手
+
+ゲーム本体は無料で、作者の本家サイト http://www.ragingmole.com/RTC/ から手に入ります。
+「Download」の「Return To Chaos V0.49」の zip を展開し、中の `RTC.exe` を起動すれば遊べます（インストーラーはありません）。
+セーブデータはゲームのフォルダに書き込まれるので、`C:\Program Files` の外に置くのがおすすめです。
+
+## 日本語化パッチの入れ方
 
 1. `ReturnToChaos_JP.zip` の中の `ddraw.dll` を、ゲームのフォルダ（`RTC.exe` があるフォルダ）に置きます。
 2. いつもどおり `RTC.exe` を起動します。
@@ -24,4 +30,4 @@
 ## クレジット・権利
 
 - 東雲フォント: The Electronic Font Open Laboratory。Public Domain です。
-- Return to Chaos は George Gilbert 氏の作品です。Dungeon Master の権利は原作の権利者（FTL Games / Software Heaven, Inc.）にあります。ゲームの画像・文章の権利は原作の権利者にあります。
+- Return to Chaos は George Gilbert 氏の作品です（本家サイト: http://www.ragingmole.com/RTC/）。Dungeon Master の権利は原作の権利者（FTL Games / Software Heaven, Inc.）にあります。ゲームの画像・文章の権利は原作の権利者にあります。
