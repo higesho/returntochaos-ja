@@ -111,7 +111,42 @@ def build(tab, out):
     print(out, len(b), 'bytes', len(ents), '件', len(chars), '字')
 
 
+def build_editor(out):
+    """エディタ用（build/rtced.dat）。translation/editor.json と editor_extra.json。字の形は入れない（Windows のフォントで描く）"""
+    tr = os.path.join(ROOT, 'translation')
+    tab = load_tables([p for p in (os.path.join(tr, 'editor.json'), os.path.join(tr, 'editor_extra.json')) if os.path.exists(p)])
+    pool = bytearray()
+    ents = []
+
+    def put(s):
+        o = len(pool)
+        pool.extend(s.encode('utf-8') + b'\0')
+        return o
+    bad = [v for v in tab.values() if not can_acp(v)]
+    if bad:
+        print('Shift_JIS にできない訳:', bad[:5])
+    for k in sorted(tab):
+        ents.append((put(k), put(tab[k])))
+    b = bytearray(b'RTJ1') + struct.pack('<III', 1, len(ents), 0)
+    for a, c in ents: b += struct.pack('<II', a, c)
+    b += struct.pack('<I', len(pool)) + pool
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, 'wb').write(b)
+    print(out, len(b), 'bytes', len(ents), '件')
+
+
+def can_acp(s):
+    try:
+        s.encode('cp932')
+        return True
+    except UnicodeEncodeError:
+        return False
+
+
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
+    if sys.argv[1:] == ['--editor']:
+        build_editor(os.path.join(ROOT, 'build', 'rtced.dat'))
+        sys.exit()
     tab = load_tables(sys.argv[1:]) if sys.argv[1:] else default_tables()
     build(tab, os.path.join(ROOT, 'build', 'rtcjp.dat'))

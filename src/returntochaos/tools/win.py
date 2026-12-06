@@ -1,4 +1,4 @@
-"""ゲームの窓を、前面の窓ではなく固有のタイトル（と起動したプロセス）で探して操作する道具。
+﻿"""ゲームの窓を、前面の窓ではなく固有のタイトル（と起動したプロセス）で探して操作する道具。
   python -I win.py start [引数..]     RTC.exe を起動（プロセス番号を work/pid.txt に記録）
   python -I win.py shot 名前          窓の中身を capture/名前.png に保存（前面でなくてよい）
   python -I win.py click X Y [r]      窓の中の座標（ゲーム画面 640x480 基準）を左（r で右）クリック
@@ -16,6 +16,12 @@ GAME = os.path.abspath(os.path.join(ROOT, '..'))
 PIDF = os.path.join(ROOT, 'work', 'pid.txt')
 TITLE = 'Return To Chaos'
 CLASS = 'NewRTCWndClass'
+# -e を付けるとエディタ（RTCEditor.exe、タイトル「Return To Chaos Editor V0.49」）を相手にする
+ED = len(sys.argv) > 1 and sys.argv[1] == '-e'
+if ED:
+    del sys.argv[1]
+    PIDF = os.path.join(ROOT, 'work', 'edpid.txt')
+    TITLE = 'Return To Chaos Editor V0.49'
 
 u32 = ctypes.WinDLL('user32', use_last_error=True)
 g32 = ctypes.WinDLL('gdi32')
@@ -57,13 +63,50 @@ def hwnd():
     """起動したプロセスの、タイトルが TITLE の窓だけを返す（前面の窓は見ない）。"""
     want = pid()
     h = None
+    if ED:
+        return ed_main(want)
     while True:
         h = u32.FindWindowExW(None, h, None, TITLE)
         if not h: break
         p = W.DWORD()
         u32.GetWindowThreadProcessId(h, ctypes.byref(p))
-        if want is None or p.value == want: return h
+        if want is None or p.value == want:
+            if ED:
+                # エディタでは、いま前に出ている子の窓（ダイアログなど）を相手にする
+                u32.GetLastActivePopup.restype = W.HWND
+                u32.GetLastActivePopup.argtypes = [W.HWND]
+                return u32.GetLastActivePopup(h) or h
+            return h
     raise SystemExit('ゲームの窓（%s）が見つからない' % TITLE)
+
+
+def ed_main(want, popup=True):
+    """エディタの窓（タイトルが「… - Return To Chaos Editor V0.49」でもよい）。popup なら前に出ている子の窓"""
+    found = []
+    @ctypes.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
+    def cb(h, l):
+        p = W.DWORD(); u32.GetWindowThreadProcessId(h, ctypes.byref(p))
+        b = ctypes.create_unicode_buffer(256); u32.GetWindowTextW(h, b, 256)
+        if (want is None or p.value == want) and TITLE in b.value and u32.IsWindowVisible(h):
+            found.append(h)
+        return True
+    u32.EnumWindows(cb, 0)
+    if not found: raise SystemExit('エディタの窓（%s）が見つからない' % TITLE)
+    h = found[0]
+    if popup:
+        # 同じプロセスの見えているダイアログ（#32770）。いくつもあれば最後に出たもの（Z 順の一番上）
+        p0 = W.DWORD(); u32.GetWindowThreadProcessId(h, ctypes.byref(p0))
+        dlg = []
+        @ctypes.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
+        def cb2(w, l):
+            p = W.DWORD(); u32.GetWindowThreadProcessId(w, ctypes.byref(p))
+            c = ctypes.create_unicode_buffer(64); u32.GetClassNameW(w, c, 64)
+            if p.value == p0.value and c.value == '#32770' and u32.IsWindowVisible(w):
+                dlg.append(w)
+            return True
+        u32.EnumWindows(cb2, 0)
+        return dlg[0] if dlg else h
+    return h
 
 
 def client_size(h):
@@ -74,11 +117,16 @@ def shot(name):
     from PIL import Image
     h = hwnd()
     w, ht = client_size(h)
+    flag = 3                                     # PW_CLIENTONLY | PW_RENDERFULLCONTENT
+    if ED:                                       # エディタはメニューや題も入れて窓全体を撮る
+        r = W.RECT(); u32.GetWindowRect.argtypes = [W.HWND, ctypes.POINTER(W.RECT)]
+        u32.GetWindowRect(h, ctypes.byref(r)); w, ht = r.right - r.left, r.bottom - r.top
+        flag = 2
     hdc = u32.GetDC(h)
     mdc = g32.CreateCompatibleDC(hdc)
     bmp = g32.CreateCompatibleBitmap(hdc, w, ht)
     old = g32.SelectObject(mdc, bmp)
-    if not u32.PrintWindow(h, mdc, 3):           # PW_CLIENTONLY | PW_RENDERFULLCONTENT
+    if not u32.PrintWindow(h, mdc, flag):
         g32.BitBlt(mdc, 0, 0, w, ht, hdc, 0, 0, 0x00CC0020)
     class BIH(ctypes.Structure):
         _fields_ = [('biSize', W.DWORD), ('biWidth', W.LONG), ('biHeight', W.LONG), ('biPlanes', W.WORD),
@@ -138,21 +186,24 @@ def typ(s):
 
 
 def start(args):
-    """試験版 DLL（build/test/ddraw.dll）をゲームのフォルダに置いて起動する。'en' を付けると DLL なしで起動。"""
+    """試験版 DLL をゲームのフォルダに置いて起動する（ゲームは build/test/ddraw.dll、-e のエディタは
+    build/test/winspool.drv）。'en' を付けると DLL なしで起動。"""
     import shutil
     os.makedirs(os.path.dirname(PIDF), exist_ok=True)
-    dst = os.path.join(GAME, 'ddraw.dll')
-    if args[:1] == ['en']:
-        args = args[1:]
+    en = args[:1] == ['en']
+    if en: args = args[1:]
+    name = 'winspool.drv' if ED else 'ddraw.dll'
+    dst = os.path.join(GAME, name)
+    if en:
         if os.path.exists(dst): os.remove(dst)
     else:
-        shutil.copy(os.path.join(ROOT, 'build', 'test', 'ddraw.dll'), dst)
+        shutil.copy(os.path.join(ROOT, 'build', 'test', name), dst)
     env = dict(os.environ, RTCJP_LOG=os.path.join(ROOT, 'work', 'log.txt'), RTCJP_TEST='1', RTCJP_WINDOWED='1')
     if os.environ.get('DUMP'):
         d = os.path.join(ROOT, 'work', 'dump')
         os.makedirs(d, exist_ok=True)
         env['RTCJP_DUMP'] = d
-    p = subprocess.Popen([os.path.join(GAME, 'RTC.exe')] + args, cwd=GAME, env=env)
+    p = subprocess.Popen([os.path.join(GAME, 'RTCEditor.exe' if ED else 'RTC.exe')] + args, cwd=GAME, env=env)
     open(PIDF, 'w').write(str(p.pid))
     for _ in range(100):
         try:
@@ -192,6 +243,61 @@ if __name__ == '__main__':
         time.sleep(5); click(320, 240); time.sleep(3)
         click(200, 132 + 16 * n); time.sleep(0.5); click(320, 330); time.sleep(8)
         click(500, 146); time.sleep(6)
+    elif c == 'cmd':
+        # メニューの命令（番号）をメインの窓に送る（エディタ用）
+        global_ed = ED
+        h = ed_main(pid(), False) if ED else u32.FindWindowExW(None, None, None, TITLE)
+        u32.PostMessageW(h, 0x111, int(a[1], 0), 0); time.sleep(1)
+    elif c == 'open':
+        # エディタの「開く」を出して、ファイル名を入れて開く（-e で使う）
+        d = hwnd()
+        if d == ed_main(pid(), False):
+            u32.PostMessageW(d, 0x111, 32813, 0); time.sleep(2)   # エディタ独自の「開く」
+            d = hwnd()
+        u32.GetDlgItem.restype = W.HWND
+        u32.GetDlgItem.argtypes = [W.HWND, ctypes.c_int]
+        e = u32.GetDlgItem(d, 1152) or u32.GetDlgItem(d, 1148)    # ファイル名の欄（古い形・新しい形）
+        u32.SendMessageW.argtypes = [W.HWND, W.UINT, W.WPARAM, W.LPCWSTR]
+        u32.SendMessageW(e, 0x0C, 0, os.path.join(GAME, a[1]))
+        u32.SendMessageW.argtypes = [W.HWND, W.UINT, W.WPARAM, W.LPARAM]
+        u32.PostMessageW(d, 0x111, 1, 0); time.sleep(3)
+    elif c == 'saveas':
+        # エディタの「名前を付けて保存」で、a[1]（絶対パス）に保存する（-e で使う）
+        u32.PostMessageW(ed_main(pid(), False), 0x111, 32815, 0); time.sleep(2)
+        d = hwnd()
+        u32.GetDlgItem.restype = W.HWND
+        u32.GetDlgItem.argtypes = [W.HWND, ctypes.c_int]
+        e = u32.GetDlgItem(d, 1152) or u32.GetDlgItem(d, 1148)
+        if not e:
+            # 新しい形の保存ダイアログ: ファイル名の欄は奥にある ID 1001 の Edit
+            found = []
+            @ctypes.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
+            def cb3(w, l):
+                n = ctypes.create_unicode_buffer(32); u32.GetClassNameW(w, n, 32)
+                if n.value == 'Edit' and u32.GetDlgCtrlID(w) == 1001: found.append(w)
+                return True
+            u32.EnumChildWindows(d, cb3, 0)
+            e = found[0] if found else None
+        u32.SendMessageW.argtypes = [W.HWND, W.UINT, W.WPARAM, W.LPCWSTR]
+        u32.SendMessageW(e, 0x0C, 0, a[1])
+        u32.SendMessageW.argtypes = [W.HWND, W.UINT, W.WPARAM, W.LPARAM]
+        u32.PostMessageW(d, 0x111, 1, 0); time.sleep(4)
+    elif c == 'ok':
+        # 前に出ているダイアログを OK で閉じる
+        d = hwnd()
+        if d != ed_main(pid(), False):
+            u32.PostMessageW(d, 0x111, 1, 0); time.sleep(1)
+    elif c == 'close':
+        # エディタの前に出ているダイアログを「キャンセル」で閉じる（-e で使う）
+        d = hwnd()
+        if d != ed_main(pid(), False):
+            # ID 2 が「キャンセル」でないダイアログ（タイルの内容の「編集」など）は OK で閉じる
+            u32.GetDlgItem.restype = W.HWND
+            u32.GetDlgItem.argtypes = [W.HWND, ctypes.c_int]
+            b = ctypes.create_unicode_buffer(64)
+            c = u32.GetDlgItem(d, 2)
+            if c: u32.GetWindowTextW(c, b, 64)
+            u32.PostMessageW(d, 0x111, 2 if not c or b.value in ('キャンセル', 'Cancel') else 1, 0); time.sleep(1)
     elif c == 'stop': stop()
     elif c == 'info': info()
     else: sys.exit(__doc__)

@@ -34,6 +34,7 @@ void tlog(const char *fmt, ...);
 
 /* text.c */
 int text_init(const uint8_t *dat, int len);
+extern int text_strict;                       /* 1 なら完全一致と型だけで引く（エディタ用） */
 const WCHAR *text_lookup(const char *en);     /* 訳があれば UTF-16 の文（'\\' で改行）、無ければ NULL */
 const uint8_t *glyph_get(WCHAR c);            /* 12×12 の字（24 バイト）、無ければ NULL */
 

@@ -5,6 +5,7 @@
 
 typedef struct { const char *en; WCHAR *ja; int pat; } Ent;
 
+int text_strict;                 /* 1 なら完全一致と型だけで引く（エディタ用） */
 static Ent *g_ent;
 static int g_nent;
 static int *g_hash;            /* 完全一致用の開番地法の表（添字、-1 は空） */
@@ -260,7 +261,7 @@ static WCHAR *one(const char *s)
         nc = match(e->en, s, cap, 0);
         if (nc >= 0) return fill(e->ja, s, cap, nc);
     }
-    if (n >= 511) return NULL;
+    if (n >= 511 || text_strict) return NULL;
     /* 「名前 称号」のように、空白で 2 つに分けると両方とも訳がある文 */
     {
         const char *sp;
@@ -353,7 +354,7 @@ const WCHAR *text_lookup(const char *s)
             nc = match(e->en, s, cap, 0);
             if (nc >= 0) w = fill(e->ja, s, cap, nc);
         }
-        if (!w) w = multi(s);
+        if (!w && !text_strict) w = multi(s);
     }
     /* 訳の無い文も覚えておく（何度も型を試さないように） */
     i = g_cpos++ % CACHE;

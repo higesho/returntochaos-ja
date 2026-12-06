@@ -22,7 +22,8 @@
 <h1>リターン・トゥ・カオス 日本語化パッチ</h1>
 <p class="tag">ジョージ・ギルバート氏のフリーソフト「Return to Chaos」を日本語で遊べるようにする、非公式のファンメイド日本語化パッチです。
 ダンジョンの一覧と説明、壁の文字や巻物、勇者の能力と持ち物の画面、品物・怪物・呪文の名前、メッセージ欄の知らせ、セーブの画面、ヒントの神託や大いなる勇者の殿堂まで、ゲームの中の文章を日本語にしています。
-ゲームのフォルダにファイルをひとつ置くだけで日本語になり、消せば英語に戻ります。</p>
+付属のダンジョン作成ツール「RTCEditor」のメニューやダイアログも日本語で表示できます。
+ゲームのフォルダにファイルを置くだけで日本語になり、消せば英語に戻ります。</p>
 <p><a class="dl" href="https://github.com/higesho/returntochaos-ja/releases/latest">ダウンロード（GitHub）</a></p>
 </section>
 
@@ -48,6 +49,18 @@
   <figure><img src="img/hall.png" alt="大いなる勇者の殿堂の画面" loading="lazy"><figcaption>大いなる勇者の殿堂</figcaption></figure>
 </div>
 
+<h2>ダンジョン作成ツール（RTCEditor）</h2>
+<div class="text">
+<p>ゲームのフォルダに入っている <code>RTCEditor.exe</code> は、ダンジョンを作ったり直したりするためのツールです。
+v1.1 から、このエディタのメニュー・ダイアログ・メッセージも日本語で表示できます。</p>
+</div>
+<div class="shots">
+  <figure><img src="img/editor_map.png" alt="エディタで階の地図を表示した画面" loading="lazy"><figcaption>階の地図</figcaption></figure>
+  <figure><img src="img/editor_main.png" alt="ダンジョンの名前や入口の場所などを決める、基本データの編集ダイアログ" loading="lazy"><figcaption>基本データの編集</figcaption></figure>
+  <figure><img src="img/editor_contents.png" alt="タイルに置いたアイテムの一覧を表示する、タイルの内容のダイアログ" loading="lazy"><figcaption>タイルの内容</figcaption></figure>
+  <figure><img src="img/editor_gfx.png" alt="メニューやフォントなどの画像を選ぶ、画像の編集ダイアログ" loading="lazy"><figcaption>画像の編集</figcaption></figure>
+</div>
+
 <div class="text">
 <h2>ゲーム本体の入手とインストール</h2>
 <p>ゲーム本体は無料で、作者の本家サイトから手に入ります。</p>
@@ -61,14 +74,15 @@
 
 <h2>日本語化パッチの入れ方</h2>
 <ol>
-<li>ダウンロードした <code>ReturnToChaos_JP.zip</code> の中の <code>ddraw.dll</code> を、ゲームのフォルダ（<code>RTC.exe</code> があるフォルダ）に置きます。</li>
-<li>いつもどおり <code>RTC.exe</code> を起動します。</li>
+<li>ダウンロードした <code>ReturnToChaos_JP.zip</code> の中の <code>ddraw.dll</code> と <code>winspool.drv</code> を、ゲームのフォルダ（<code>RTC.exe</code> と <code>RTCEditor.exe</code> があるフォルダ）に置きます。</li>
+<li>いつもどおり <code>RTC.exe</code> や <code>RTCEditor.exe</code> を起動します。</li>
 </ol>
-<p>ゲームのファイルは書き換えません。</p>
+<p><code>ddraw.dll</code> がゲーム、<code>winspool.drv</code> がエディタの日本語化です。片方だけ使いたいときは、そのファイルだけを置いてください。
+ゲームのファイルは書き換えません。</p>
 
 <h2>外し方</h2>
 <ul>
-<li>ゲームのフォルダから <code>ddraw.dll</code> を消します。</li>
+<li>ゲームのフォルダから <code>ddraw.dll</code>（ゲーム）と <code>winspool.drv</code>（エディタ）を消します。</li>
 </ul>
 <p>セーブデータは英語版と共通です。日本語版と英語版を行き来しても、続きから遊べます。</p>
 
@@ -85,8 +99,16 @@
 <li><code>RTC.exe</code> の V0.49 と中身が違うときは、日本語化せずに英語のまま動きます。</li>
 </ul>
 
+<h2>エディタを使うときの注意</h2>
+<ul>
+<li>画面の表示だけを日本語にします。ダンジョンの定義ファイル（<code>Modules</code> フォルダの .txt）に書き込む内容や、品物・怪物などの名前（<code>DOOR_WOODEN</code> など）は英語のままです。</li>
+<li>日本語で表示した状態で保存したファイルも、英語版のエディタやゲームでそのまま使えます。</li>
+<li>一部のボタンや見出しは、日本語にすると幅が狭く、文字が詰まって見えることがあります。</li>
+</ul>
+
 <h2>更新履歴</h2>
 <ul>
+<li>v1.1（2026-12-06）… ダンジョン作成ツール「RTCEditor」の日本語化（<code>winspool.drv</code>）を追加。</li>
 <li>v1.0（2026-11-26）… 最初の公開。</li>
 </ul>
 
@@ -95,7 +117,7 @@
 
 <h2>クレジット</h2>
 <ul>
-<li>日本語の表示に、東雲フォント（The Electronic Font Open Laboratory、Public Domain）を使っています。</li>
+<li>ゲームの日本語の表示に、東雲フォント（The Electronic Font Open Laboratory、Public Domain）を使っています。エディタは Windows の日本語フォントで表示します。</li>
 <li>Return to Chaos の本家サイト: <a href="http://www.ragingmole.com/RTC/">http://www.ragingmole.com/RTC/</a>（George Gilbert 氏）</li>
 <li>このパッチの使用は自己責任でお願いします。</li>
 <li>配布物には原作のプログラムやデータは入っていません。</li>

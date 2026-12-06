@@ -1,6 +1,7 @@
 # リターン・トゥ・カオス 日本語化パッチ
 
 ジョージ・ギルバート氏のフリーソフト「Return to Chaos」（V0.49）を日本語で遊べるようにする、非公式のファンメイド日本語化パッチです。
+付属のダンジョン作成ツール「RTCEditor」のメニュー・ダイアログ・メッセージも日本語で表示できます（v1.1 から）。
 原作者とは関係ありません。
 
 - サイト（紹介・入れ方）: https://higesho.github.io/returntochaos-ja/
@@ -17,10 +18,10 @@
 
 ## 日本語化パッチの入れ方
 
-1. `ReturnToChaos_JP.zip` の中の `ddraw.dll` を、ゲームのフォルダ（`RTC.exe` があるフォルダ）に置きます。
-2. いつもどおり `RTC.exe` を起動します。
+1. `ReturnToChaos_JP.zip` の中の `ddraw.dll`（ゲーム用）と `winspool.drv`（エディタ用）を、ゲームのフォルダ（`RTC.exe` と `RTCEditor.exe` があるフォルダ）に置きます。片方だけ使いたいときは、そのファイルだけを置いてください。
+2. いつもどおり `RTC.exe` や `RTCEditor.exe` を起動します。
 
-外すときは、`ddraw.dll` を消せば英語版に戻ります。
+外すときは、`ddraw.dll`・`winspool.drv` を消せば英語版に戻ります。
 ゲームのファイルは書き換えません。配布物には原作のプログラムやデータは入っていません。
 
 ## ご意見・誤訳の報告
@@ -29,5 +30,5 @@
 
 ## クレジット・権利
 
-- 東雲フォント: The Electronic Font Open Laboratory。Public Domain です。
+- 東雲フォント（ゲームの表示に使用）: The Electronic Font Open Laboratory。Public Domain です。
 - Return to Chaos は George Gilbert 氏の作品です（本家サイト: http://www.ragingmole.com/RTC/）。Dungeon Master の権利は原作の権利者（FTL Games / Software Heaven, Inc.）にあります。ゲームの画像・文章の権利は原作の権利者にあります。

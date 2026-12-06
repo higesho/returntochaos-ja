@@ -1,0 +1,259 @@
+LIBRARY "winspool.drv"
+EXPORTS
+    ws_0 @100 NONAME
+    ADVANCEDSETUPDIALOG=ws_1 @101
+    AdvancedSetupDialog=ws_2 @102
+    ConvertAnsiDevModeToUnicodeDevmode=ws_3 @103
+    ConvertUnicodeDevModeToAnsiDevmode=ws_4 @104
+    DEVICEMODE=ws_5 @105
+    DeviceMode=ws_6 @106
+    DocumentEvent=ws_7 @107
+    PerfClose=ws_8 @108
+    PerfCollect=ws_9 @109
+    PerfOpen=ws_10 @110
+    QueryColorProfile=ws_11 @111
+    QueryRemoteFonts=ws_12 @112
+    QuerySpoolMode=ws_13 @113
+    SetSplwow64AppCompat=ws_14 @114
+    SpoolerDevQueryPrintW=ws_15 @115
+    StartDocDlgW=ws_16 @116
+    AbortPrinter=ws_17 @117
+    AddFormA=ws_18 @118
+    AddFormW=ws_19 @119
+    AddJobA=ws_20 @120
+    AddJobW=ws_21 @121
+    AddMonitorA=ws_22 @122
+    AddMonitorW=ws_23 @123
+    AddPortA=ws_24 @124
+    AddPortExA=ws_25 @125
+    AddPortExW=ws_26 @126
+    AddPortW=ws_27 @127
+    AddPrintProcessorA=ws_28 @128
+    AddPrintProcessorW=ws_29 @129
+    AddPrintProvidorA=ws_30 @130
+    AddPrintProvidorW=ws_31 @131
+    AddPrinterA=ws_32 @132
+    AddPrinterConnection2A=ws_33 @133
+    AddPrinterConnection2W=ws_34 @134
+    AddPrinterConnectionA=ws_35 @135
+    AddPrinterConnectionW=ws_36 @136
+    AddPrinterDriverA=ws_37 @137
+    AddPrinterDriverExA=ws_38 @138
+    AddPrinterDriverExW=ws_39 @139
+    AddPrinterDriverW=ws_40 @140
+    AddPrinterW=ws_41 @141
+    AdvancedDocumentPropertiesA=ws_42 @142
+    AdvancedDocumentPropertiesW=ws_43 @143
+    ClosePrinter=ws_44 @144
+    CloseSpoolFileHandle=ws_45 @145
+    CommitSpoolData=ws_46 @146
+    ConfigurePortA=ws_47 @147
+    ConfigurePortW=ws_48 @148
+    ConnectToPrinterDlg=ws_49 @149
+    CorePrinterDriverInstalledA=ws_50 @150
+    CorePrinterDriverInstalledW=ws_51 @151
+    CreatePrintAsyncNotifyChannel=ws_52 @152
+    CreatePrinterIC=ws_53 @153
+    DEVICECAPABILITIES=ws_54 @154
+    DeleteFormA=ws_55 @155
+    DeleteFormW=ws_56 @156
+    DeleteJobNamedProperty=ws_57 @157
+    DeleteMonitorA=ws_58 @158
+    DeleteMonitorW=ws_59 @159
+    DeletePortA=ws_60 @160
+    DeletePortW=ws_61 @161
+    DeletePrintProcessorA=ws_62 @162
+    DeletePrintProcessorW=ws_63 @163
+    DeletePrintProvidorA=ws_64 @164
+    DeletePrintProvidorW=ws_65 @165
+    DeletePrinter=ws_66 @166
+    DeletePrinterConnectionA=ws_67 @167
+    DeletePrinterConnectionW=ws_68 @168
+    DeletePrinterDataA=ws_69 @169
+    DeletePrinterDataExA=ws_70 @170
+    DeletePrinterDataExW=ws_71 @171
+    DeletePrinterDataW=ws_72 @172
+    DeletePrinterDriverA=ws_73 @173
+    DeletePrinterDriverExA=ws_74 @174
+    DeletePrinterDriverExW=ws_75 @175
+    DeletePrinterDriverPackageA=ws_76 @176
+    DeletePrinterDriverPackageW=ws_77 @177
+    DeletePrinterDriverW=ws_78 @178
+    DeletePrinterIC=ws_79 @179
+    DeletePrinterKeyA=ws_80 @180
+    DeletePrinterKeyW=ws_81 @181
+    DevQueryPrint=ws_82 @182
+    DevQueryPrintEx=ws_83 @183
+    DeviceCapabilities=ws_84 @184
+    DeviceCapabilitiesA=ws_85 @185
+    DeviceCapabilitiesW=ws_86 @186
+    DevicePropertySheets=ws_87 @187
+    DocumentPropertiesA=ws_88 @188
+    DocumentPropertiesW=ws_89 @189
+    DocumentPropertySheets=ws_90 @190
+    EXTDEVICEMODE=ws_91 @191
+    EndDocPrinter=ws_92 @192
+    EndPagePrinter=ws_93 @193
+    EnumFormsA=ws_94 @194
+    EnumFormsW=ws_95 @195
+    EnumJobNamedProperties=ws_96 @196
+    EnumJobsA=ws_97 @197
+    EnumJobsW=ws_98 @198
+    EnumMonitorsA=ws_99 @199
+    EnumMonitorsW=ws_100 @200
+    GetDefaultPrinterA=ws_101 @201
+    SetDefaultPrinterA=ws_102 @202
+    GetDefaultPrinterW=ws_103 @203
+    SetDefaultPrinterW=ws_104 @204
+    ws_105 @205 NONAME
+    ws_106 @206 NONAME
+    ws_107 @207 NONAME
+    ws_108 @208 NONAME
+    ws_109 @209 NONAME
+    ws_110 @210 NONAME
+    ws_111 @211 NONAME
+    ws_112 @212 NONAME
+    ws_113 @213 NONAME
+    ws_114 @214 NONAME
+    ws_115 @215 NONAME
+    ws_116 @216 NONAME
+    ws_117 @217 NONAME
+    ws_118 @218 NONAME
+    ws_119 @219 NONAME
+    ws_120 @220 NONAME
+    ws_121 @221 NONAME
+    ws_122 @222 NONAME
+    ws_123 @223 NONAME
+    ws_124 @224 NONAME
+    EnumPortsA=ws_125 @225
+    ws_126 @226 NONAME
+    ws_127 @227 NONAME
+    ws_128 @228 NONAME
+    ws_129 @229 NONAME
+    ws_130 @230 NONAME
+    ws_131 @231 NONAME
+    EnumPortsW=ws_132 @232
+    ws_133 @233 NONAME
+    ws_134 @234 NONAME
+    EnumPrintProcessorDatatypesA=ws_135 @235
+    EnumPrintProcessorDatatypesW=ws_136 @236
+    EnumPrintProcessorsA=ws_137 @237
+    EnumPrintProcessorsW=ws_138 @238
+    EnumPrinterDataA=ws_139 @239
+    EnumPrinterDataExA=ws_140 @240
+    EnumPrinterDataExW=ws_141 @241
+    EnumPrinterDataW=ws_142 @242
+    EnumPrinterDriversA=ws_143 @243
+    EnumPrinterDriversW=ws_144 @244
+    EnumPrinterKeyA=ws_145 @245
+    EnumPrinterKeyW=ws_146 @246
+    EnumPrintersA=ws_147 @247
+    EnumPrintersW=ws_148 @248
+    ExtDeviceMode=ws_149 @249
+    ws_150 @250 NONAME
+    ws_151 @251 NONAME
+    ws_152 @252 NONAME
+    ws_153 @253 NONAME
+    ws_154 @254 NONAME
+    ws_155 @255 NONAME
+    ws_156 @256 NONAME
+    ws_157 @257 NONAME
+    ws_158 @258 NONAME
+    ws_159 @259 NONAME
+    ws_160 @260 NONAME
+    ws_161 @261 NONAME
+    ws_162 @262 NONAME
+    FindClosePrinterChangeNotification=ws_163 @263
+    FindFirstPrinterChangeNotification=ws_164 @264
+    FindNextPrinterChangeNotification=ws_165 @265
+    FlushPrinter=ws_166 @266
+    FreePrintNamedPropertyArray=ws_167 @267
+    FreePrintPropertyValue=ws_168 @268
+    FreePrinterNotifyInfo=ws_169 @269
+    GetCorePrinterDriversA=ws_170 @270
+    GetCorePrinterDriversW=ws_171 @271
+    GetFormA=ws_172 @272
+    GetFormW=ws_173 @273
+    GetJobA=ws_174 @274
+    GetJobNamedPropertyValue=ws_175 @275
+    GetJobW=ws_176 @276
+    GetPrintExecutionData=ws_177 @277
+    GetPrintOutputInfo=ws_178 @278
+    GetPrintProcessorDirectoryA=ws_179 @279
+    GetPrintProcessorDirectoryW=ws_180 @280
+    GetPrinterA=ws_181 @281
+    GetPrinterDataA=ws_182 @282
+    GetPrinterDataExA=ws_183 @283
+    GetPrinterDataExW=ws_184 @284
+    GetPrinterDataW=ws_185 @285
+    GetPrinterDriver2A=ws_186 @286
+    GetPrinterDriver2W=ws_187 @287
+    GetPrinterDriverA=ws_188 @288
+    GetPrinterDriverDirectoryA=ws_189 @289
+    GetPrinterDriverDirectoryW=ws_190 @290
+    GetPrinterDriverPackagePathA=ws_191 @291
+    GetPrinterDriverPackagePathW=ws_192 @292
+    GetPrinterDriverW=ws_193 @293
+    GetPrinterW=ws_194 @294
+    GetSpoolFileHandle=ws_195 @295
+    InstallPrinterDriverFromPackageA=ws_196 @296
+    InstallPrinterDriverFromPackageW=ws_197 @297
+    IsValidDevmodeA=ws_198 @298
+    IsValidDevmodeW=ws_199 @299
+    OpenPrinter2A=ws_200 @300
+    OpenPrinter2W=ws_201 @301
+    OpenPrinterA=ws_202 @302
+    OpenPrinterW=ws_203 @303
+    PlayGdiScriptOnPrinterIC=ws_204 @304
+    PrinterMessageBoxA=ws_205 @305
+    PrinterMessageBoxW=ws_206 @306
+    PrinterProperties=ws_207 @307
+    ReadPrinter=ws_208 @308
+    RegisterForPrintAsyncNotifications=ws_209 @309
+    ReportJobProcessingProgress=ws_210 @310
+    ResetPrinterA=ws_211 @311
+    ResetPrinterW=ws_212 @312
+    ScheduleJob=ws_213 @313
+    SeekPrinter=ws_214 @314
+    SetFormA=ws_215 @315
+    SetFormW=ws_216 @316
+    SetJobA=ws_217 @317
+    SetJobNamedProperty=ws_218 @318
+    SetJobW=ws_219 @319
+    SetPortA=ws_220 @320
+    SetPortW=ws_221 @321
+    SetPrinterA=ws_222 @322
+    SetPrinterDataA=ws_223 @323
+    SetPrinterDataExA=ws_224 @324
+    SetPrinterDataExW=ws_225 @325
+    SetPrinterDataW=ws_226 @326
+    SetPrinterW=ws_227 @327
+    SplDriverUnloadComplete=ws_228 @328
+    SpoolerPrinterEvent=ws_229 @329
+    StartDocDlgA=ws_230 @330
+    StartDocPrinterA=ws_231 @331
+    StartDocPrinterW=ws_232 @332
+    StartPagePrinter=ws_233 @333
+    UnRegisterForPrintAsyncNotifications=ws_234 @334
+    UploadPrinterDriverPackageA=ws_235 @335
+    UploadPrinterDriverPackageW=ws_236 @336
+    WaitForPrinterChange=ws_237 @337
+    ws_238 @338 NONAME
+    ws_239 @339 NONAME
+    ws_240 @340 NONAME
+    WritePrinter=ws_241 @341
+    XcvDataW=ws_242 @342
+    ws_243 @361 NONAME
+    ws_244 @362 NONAME
+    ws_245 @363 NONAME
+    ws_246 @364 NONAME
+    ws_247 @365 NONAME
+    ws_248 @367 NONAME
+    ws_249 @368 NONAME
+    ws_250 @400 NONAME
+    ws_251 @401 NONAME
+    ws_252 @402 NONAME
+    ws_253 @403 NONAME
+    ws_254 @404 NONAME
+    ws_255 @405 NONAME
+    ws_256 @406 NONAME
