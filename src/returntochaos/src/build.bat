@@ -14,4 +14,4 @@ if "%1"=="test" (
 )
 if not exist %O% mkdir %O%
 rc /nologo /fo %O%\rtcjp.res rtcjp.rc || exit /b 1
-cl /nologo /utf-8 /O2 /MT /W3 /LD /GS- /D_CRT_SECURE_NO_WARNINGS %DEF% /Fo%O%\ proxy.c main.c text.c draw.c %O%\rtcjp.res /Fe%OUT% /link /DEF:ddraw.def kernel32.lib user32.lib gdi32.lib || exit /b 1
+cl /nologo /utf-8 /O2 /MT /W3 /LD /GS- /D_CRT_SECURE_NO_WARNINGS %DEF% /Fo%O%\ proxy.c main.c text.c draw.c intro.c %O%\rtcjp.res /Fe%OUT% /link /DEF:ddraw.def kernel32.lib user32.lib gdi32.lib || exit /b 1

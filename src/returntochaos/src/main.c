@@ -126,6 +126,25 @@ static void __cdecl hk_AddMessage(const char *s, int col)
     orig_AddMessage(s, col);
 }
 
+#ifdef RTCJP_TEST
+/* 解凍のあとで中身を書き出す（試験版だけ。RTCJP_DUMP=フォルダ） */
+typedef void (__fastcall *Unpack_t)(void *self, void *edx);
+static Unpack_t orig_Unpack;
+static char g_dump[MAX_PATH];
+static int g_ndump;
+
+static void __fastcall hk_Unpack(void *self, void *edx)
+{
+    uint32_t *o = (uint32_t *)self;
+    char path[MAX_PATH + 32];
+    FILE *f;
+    orig_Unpack(self, edx);
+    sprintf(path, "%s\\%04d.bin", g_dump, g_ndump++);
+    f = fopen(path, "wb");
+    if (f) { fwrite((void *)o[1], 1, o[2], f); fclose(f); }
+}
+#endif
+
 static void load_data(void)
 {
     HRSRC r = FindResourceA(g_self, MAKEINTRESOURCEA(1), (LPCSTR)RT_RCDATA);
@@ -149,6 +168,10 @@ static void init(void)
         *(uint8_t *)0x4064cc = 0;
         VirtualProtect((void *)0x4064cc, 1, old, &old);
     }
+    if (GetEnvironmentVariableA("RTCJP_DUMP", g_dump, MAX_PATH)) {
+        orig_Unpack = (Unpack_t)make_tramp(0x47c0b0, 5);
+        patch_jmp(0x47c0b0, hk_Unpack);
+    }
 #endif
     load_data();
     orig_DrawText = (DrawText_t)make_tramp(RTC_DRAWTEXT, 5);
@@ -157,6 +180,7 @@ static void init(void)
         orig_AddMessage = (AddMessage_t)make_tramp(RTC_ADDMESSAGE, 5);
         patch_jmp(RTC_ADDMESSAGE, hk_AddMessage);
     }
+    intro_init();
 }
 
 BOOL WINAPI DllMain(HINSTANCE h, DWORD r, LPVOID p)

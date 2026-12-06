@@ -40,3 +40,6 @@ const uint8_t *glyph_get(WCHAR c);            /* 12×12 の字（24 バイト）
 
 /* draw.c */
 void draw_text_ja(RtcFont *f, void *dest, const WCHAR *w, int x, int y, int col, int flags, int align);
+
+/* intro.c（カオスの逆襲の導入の絵の英文を日本語にする） */
+void intro_init(void);
