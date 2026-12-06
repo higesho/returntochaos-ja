@@ -72,7 +72,16 @@ code { background: #1e1e3a; padding: 1px 6px; border-radius: 3px; font-size: 0.9
 .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin: 16px 0; }
 .shots figure { margin: 0; background: #000; border: 1px solid var(--line); }
 .shots img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: fill; image-rendering: pixelated; }
+.shots.wide { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); align-items: start; }
+.shots.wide img { aspect-ratio: auto; height: auto; object-fit: contain; image-rendering: auto; }
 .shots figcaption { padding: 6px 10px; font-size: 0.88rem; color: var(--muted); }
+
+/* 大きな区切り（ゲームを遊ぶ／エディタを使う） */
+.jump { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; }
+.jump a::before { content: "▼ "; font-size: 0.8em; }
+section.part { margin-top: 56px; padding: 4px 20px 20px; background: #10101f; border: 1px solid var(--line); border-top: 3px solid var(--cyan); }
+section.part > h2 { margin-top: 16px; font-size: 1.6rem; border-bottom: none; }
+section.part h3 { margin-top: 28px; padding-left: 10px; border-left: 4px solid var(--gold); }
 
 /* 文章 */
 .text { max-width: 50em; }
@@ -92,7 +101,8 @@ footer.foot p { margin: 4px 0; }
 
 @media (max-width: 600px) {
   .hero h1 { font-size: 1.5rem; }
-  .shots { grid-template-columns: 1fr; }
+  .shots, .shots.wide { grid-template-columns: 1fr; }
+  section.part { padding: 4px 12px 16px; }
 }
 
 /* メニュー: 同じシリーズのリンクを左、GitHub、ほかのシリーズ（higesho.github.io の別サイト）を右に並べ、
