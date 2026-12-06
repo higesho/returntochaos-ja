@@ -1,6 +1,6 @@
 """配布用の zip を作る。
-  python -I make_zip.py      release/ReturnToChaos_JP.zip = ddraw.dll・winspool.drv（配布版）+ はじめにお読みください.txt
-はじめにお読みください.txt は release/pkg に置いておく（改行は CRLF にして入れる）。
+  python -I make_zip.py      release/ReturnToChaos_JP.zip = ddraw.dll・winspool.drv（配布版）+ release/pkg の文書
+はじめにお読みください.txt と、ほかの文書（ダンジョン作成の手引き.txt）は release/pkg に置いておく（.txt はすべて BOM 付き・改行 CRLF にして入れる）。
 """
 import os, sys, zipfile
 
@@ -18,15 +18,17 @@ def main():
     ed = open(os.path.join(ROOT, 'build', 'winspool.drv'), 'rb').read()   # エディタ用の配布版
     if b'RTCJP_LOG' in ed:
         sys.exit('試験版の winspool.drv です。src\\editor\\build.bat を引数なしで作り直してください')
-    txt = open(os.path.join(PKG, README), encoding='utf-8-sig').read()
-    txt = '﻿' + txt.replace('\r\n', '\n').replace('\n', '\r\n')
+    docs = [README] + sorted(f for f in os.listdir(PKG) if f.endswith('.txt') and f != README)
     out = os.path.join(REL, 'ReturnToChaos_JP.zip')
     if os.path.exists(out):
         os.remove(out)
     with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
         z.writestr('ddraw.dll', dll)
         z.writestr('winspool.drv', ed)
-        z.writestr(README, txt.encode('utf-8'))
+        for name in docs:
+            txt = open(os.path.join(PKG, name), encoding='utf-8-sig').read()
+            txt = '\ufeff' + txt.replace('\r\n', '\n').replace('\n', '\r\n')   # BOM 付き・CRLF
+            z.writestr(name, txt.encode('utf-8'))
     with zipfile.ZipFile(out) as z:
         for i in z.infolist():
             print(i.filename, i.file_size, hex(i.flag_bits))
